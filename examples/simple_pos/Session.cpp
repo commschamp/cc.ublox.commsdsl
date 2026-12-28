@@ -95,7 +95,7 @@ void Session::processInputData()
 {
     if (!m_inData.empty()) {
         auto consumed = comms::processAllWithDispatch(&m_inData[0], m_inData.size(), m_frame, *this);
-        m_inData.erase(m_inData.begin(), m_inData.begin() + consumed);
+        m_inData.erase(m_inData.begin(), m_inData.begin() + static_cast<std::intmax_t>(consumed));
     }
 }
 
@@ -138,7 +138,7 @@ void Session::sendMessage(const OutMessage& msg)
             return;
         }
 
-        buf.erase(buf.begin(), buf.begin() + count);
+        buf.erase(buf.begin(), buf.begin() + static_cast<int>(count));
     }
 }
 

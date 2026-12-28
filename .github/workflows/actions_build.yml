@@ -8,9 +8,9 @@ on:
       - '**'
 
 env:
-  COMMS_TAG: v5.6
-  COMMSDSL_TAG: v8.2
-  CC_TOOLS_QT_TAG: v6.0.10
+  COMMS_TAG: develop
+  COMMSDSL_TAG: develop
+  CC_TOOLS_QT_TAG: develop
   WIN_BOOST_VERSION: "1.87.0"
   WIN_BOOST_DIR: "C:/local/boost_1_87_0"
 
@@ -22,7 +22,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [9, 10, 11, 12, 13]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
         qt_ver: [5, 6]
 
     steps:
@@ -62,14 +62,13 @@ jobs:
       run: |
         cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=${{matrix.type}} -DCMAKE_INSTALL_PREFIX=install \
         -DCMAKE_PREFIX_PATH=${{runner.workspace}}/build/install -DCMAKE_CXX_STANDARD=${{matrix.cpp}} \
-        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON -DUBLOX_BUILD_TOOLS=${{env.BUILD_TOOLS}} \
+        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON \
         -DUBLOX_GEN_SWIG=ON -DUBLOX_GEN_EMSCRIPTEN=ON  -DUBLOX_GEN_C=ON -DUBLOX_GEN_LATEX=ON -DUBLOX_BUILD_LATEX=${{env.BUILD_LATEX}} \
         -DUBLOX_BUILD_EXAMPLES=ON -DUBLOX_TOOLS_QT_VER=${{matrix.qt_ver}} \
         -DUBLOX_SCHEMA_FILES_LIST_FILE=$GITHUB_WORKSPACE/basic_msgs.txt
       env:
         CC: gcc-${{matrix.cc_ver}}
         CXX: g++-${{matrix.cc_ver}}
-        BUILD_TOOLS: "${{ matrix.cpp >= 17 && 'ON' || 'OFF' }}"
         BUILD_LATEX: "${{ matrix.type == 'Debug' && matrix.cpp == 17 && matrix.cc_ver == 14 && matrix.qt_ver == 5 && 'ON' || 'OFF' }}"
 
     - name: Build Target
@@ -86,7 +85,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [14, 15]
-        cpp: [11, 14, 17, 20, 23]
+        cpp: [17, 20, 23]
         qt_ver: [6]
 
     steps:
@@ -126,14 +125,13 @@ jobs:
       run: |
         cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=${{matrix.type}} -DCMAKE_INSTALL_PREFIX=install \
         -DCMAKE_PREFIX_PATH=${{runner.workspace}}/build/install -DCMAKE_CXX_STANDARD=${{matrix.cpp}} \
-        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON -DUBLOX_BUILD_TOOLS=${{env.BUILD_TOOLS}} \
+        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON \
         -DUBLOX_GEN_SWIG=ON -DUBLOX_GEN_EMSCRIPTEN=ON  -DUBLOX_GEN_C=ON -DUBLOX_GEN_LATEX=ON -DUBLOX_BUILD_LATEX=${{env.BUILD_LATEX}} \
         -DUBLOX_BUILD_EXAMPLES=ON -DUBLOX_TOOLS_QT_VER=${{matrix.qt_ver}} \
         -DUBLOX_SCHEMA_FILES_LIST_FILE=$GITHUB_WORKSPACE/basic_msgs.txt
       env:
         CC: gcc-${{matrix.cc_ver}}
         CXX: g++-${{matrix.cc_ver}}
-        BUILD_TOOLS: "${{ matrix.cpp >= 17 && 'ON' || 'OFF' }}"
         BUILD_LATEX: "${{ matrix.type == 'Debug' && matrix.cpp == 17 && matrix.cc_ver == 14 && 'ON' || 'OFF' }}"
 
     - name: Build Target
@@ -150,7 +148,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [14, 15, 16]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
         qt_ver: [5, 6]
         exclude:
           - cc_ver: 14
@@ -187,7 +185,6 @@ jobs:
         COMMSDSL_TAG: ${{env.COMMSDSL_TAG}}
         CC_TOOLS_QT_TAG: ${{env.CC_TOOLS_QT_TAG}}
         CC_TOOLS_QT_MAJOR_QT_VERSION: ${{matrix.qt_ver}}
-        CC_TOOLS_QT_SKIP: "${{ (matrix.cpp < 17) && '1' || '0' }}"
 
     - name: Configure CMake
       shell: bash
@@ -195,14 +192,13 @@ jobs:
       run: |
         cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=${{matrix.type}} -DCMAKE_INSTALL_PREFIX=install \
         -DCMAKE_PREFIX_PATH=${{runner.workspace}}/build/install -DCMAKE_CXX_STANDARD=${{matrix.cpp}} \
-        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON -DUBLOX_BUILD_TOOLS=${{env.BUILD_TOOLS}} \
+        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON \
         -DUBLOX_GEN_SWIG=ON -DUBLOX_GEN_EMSCRIPTEN=ON -DUBLOX_GEN_C=ON -DUBLOX_GEN_LATEX=ON -DUBLOX_BUILD_LATEX=OFF \
         -DUBLOX_BUILD_EXAMPLES=ON -DUBLOX_TOOLS_QT_VER=${{matrix.qt_ver}} \
         -DUBLOX_SCHEMA_FILES_LIST_FILE=$GITHUB_WORKSPACE/basic_msgs.txt
       env:
         CC: clang-${{matrix.cc_ver}}
         CXX: clang++-${{matrix.cc_ver}}
-        BUILD_TOOLS: "${{ (matrix.cpp < 17) && 'OFF' || 'ON' }}"
 
     - name: Build Target
       working-directory: ${{runner.workspace}}/build
@@ -218,7 +214,7 @@ jobs:
       matrix:
         type: [Debug, Release, MinSizeRel]
         cc_ver: [17, 18, 19, 20, 22]
-        cpp: [11, 14, 17, 20, 23]
+        cpp: [17, 20, 23]
         qt_ver: [6]
         exclude:
           - cc_ver: 17
@@ -253,7 +249,6 @@ jobs:
         COMMSDSL_TAG: ${{env.COMMSDSL_TAG}}
         CC_TOOLS_QT_TAG: ${{env.CC_TOOLS_QT_TAG}}
         CC_TOOLS_QT_MAJOR_QT_VERSION: ${{matrix.qt_ver}}
-        CC_TOOLS_QT_SKIP: "${{ (matrix.cpp < 17) && '1' || '0' }}"
 
     - name: Configure CMake
       shell: bash
@@ -261,14 +256,13 @@ jobs:
       run: |
         cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=${{matrix.type}} -DCMAKE_INSTALL_PREFIX=install \
         -DCMAKE_PREFIX_PATH=${{runner.workspace}}/build/install -DCMAKE_CXX_STANDARD=${{matrix.cpp}} \
-        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON -DUBLOX_BUILD_TOOLS=${{env.BUILD_TOOLS}} \
+        -DUBLOX_GEN_PROTOCOL=ON -DUBLOX_GEN_TEST=ON -DUBLOX_GEN_TOOLS=ON \
         -DUBLOX_GEN_SWIG=ON -DUBLOX_GEN_EMSCRIPTEN=ON -DUBLOX_GEN_C=ON -DUBLOX_GEN_LATEX=ON -DUBLOX_BUILD_LATEX=OFF \
         -DUBLOX_BUILD_EXAMPLES=ON -DUBLOX_TOOLS_QT_VER=${{matrix.qt_ver}} \
         -DUBLOX_SCHEMA_FILES_LIST_FILE=$GITHUB_WORKSPACE/basic_msgs.txt
       env:
         CC: clang-${{matrix.cc_ver}}
         CXX: clang++-${{matrix.cc_ver}}
-        BUILD_TOOLS: "${{ (matrix.cpp < 17) && 'OFF' || 'ON' }}"
 
     - name: Build Target
       working-directory: ${{runner.workspace}}/build
@@ -284,7 +278,7 @@ jobs:
       matrix:
         type: [Debug, Release]
         arch: [Win32, x64]
-        cpp: [11, 14, 17, 20]
+        cpp: [17, 20]
         qt_ver: [5, 6]
 
     steps:
@@ -356,7 +350,7 @@ jobs:
       matrix:
         type: [Debug, Release]
         arch: [Win32, x64]
-        cpp: [11, 14, 17, 20, 23]
+        cpp: [17, 20, 23]
         qt_ver: [5, 6]
 
     steps:
