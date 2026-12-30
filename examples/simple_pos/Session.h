@@ -29,16 +29,16 @@ class Session
 {
     using InMessage =
         cc_ublox::Message<
-            comms::option::ReadIterator<const std::uint8_t*>,
-            comms::option::Handler<Session> // Dispatch to this object
+            comms::option::app::ReadIterator<const std::uint8_t*>,
+            comms::option::app::Handler<Session> // Dispatch to this object
         >;
 
     using OutBuffer = std::vector<std::uint8_t>;
     using OutMessage =
         cc_ublox::Message<
-            comms::option::IdInfoInterface,
-            comms::option::WriteIterator<std::back_insert_iterator<OutBuffer> >,
-            comms::option::LengthInfoInterface
+            comms::option::app::IdInfoInterface,
+            comms::option::app::WriteIterator<std::back_insert_iterator<OutBuffer> >,
+            comms::option::app::LengthInfoInterface
         >;
 
     using InNavPosllh = cc_ublox::message::NavPosllh<InMessage>;

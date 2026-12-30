@@ -1,8 +1,6 @@
 
 include(GNUInstallDirs)
 
-set (CMAKE_CXX_STANDARD 14)
-
 list (APPEND CMAKE_PREFIX_PATH "${COMMS_INSTALL_DIR}")
 
 find_package(LibComms NO_MODULE REQUIRED)
